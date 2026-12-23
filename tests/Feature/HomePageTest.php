@@ -20,6 +20,20 @@ class HomePageTest extends TestCase
         $response->assertSee('id="contact"', false);
     }
 
+    public function test_every_tab_is_wired_to_the_section_it_opens(): void
+    {
+        $response = $this->get(route('home'));
+
+        foreach (['about', 'experience', 'projects', 'open-source', 'talks'] as $section) {
+            $response->assertSee('id="tab-'.$section.'"', false);
+            $response->assertSee('aria-controls="panel-'.$section.'"', false);
+            $response->assertSee('id="panel-'.$section.'"', false);
+        }
+
+        $this->assertSame(1, substr_count($response->getContent(), 'aria-selected="true"'));
+        $this->assertSame(1, substr_count($response->getContent(), 'data-tab-active'));
+    }
+
     public function test_the_menu_button_is_wired_to_the_navigation_it_opens(): void
     {
         $response = $this->get(route('home'));

@@ -8,7 +8,7 @@
 
         <p class="hero__lead">
             I help build systems that can handle growth, and I manage the teams that build them.
-            Right now I am also playing with Agentic Bots and building software with them.
+            Right now I am actively working on YaarPool, a ridesharing app for office commutes.
         </p>
 
         <div class="hero__actions">

@@ -14,7 +14,7 @@
         </p>
 
         <p>
-            Outside work, I organise and host the Laravel Pune community meets. Currently building personal bots.
+            Outside work, I organise and host the Laravel Pune community meets.
             Enjoy playing table-tennis.
         </p>
 

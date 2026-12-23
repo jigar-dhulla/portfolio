@@ -48,31 +48,5 @@
                 @endforeach
             </div>
         </a>
-
-        {{-- A div, not a link: the card holds two links. The site link stretches over the card. --}}
-        <div class="project">
-            <div class="project__head">
-                <div>
-                    <h3 class="project__title">Personal Bots</h3>
-                    <div class="project__link">
-                        <a class="project__cover" href="https://bots.jigardhulla.dev" target="_blank" rel="noopener">bots.jigardhulla.dev&nbsp;&nearr;</a>
-                        &middot;
-                        <a class="project__repo" href="https://github.com/jigar-dhulla/personal-bots" target="_blank" rel="noopener">source on GitHub&nbsp;&nearr;</a>
-                    </div>
-                </div>
-                <span class="project__kind is-accent">Side project</span>
-            </div>
-
-            <p>
-                A collection of small bots I build for myself to automate everyday tasks.
-            </p>
-
-            <div class="tag-row">
-                <span class="tag tag-accent">Side project</span>
-                @foreach (['Laravel', 'Docker'] as $tag)
-                    <span class="tag tag-neutral">{{ $tag }}</span>
-                @endforeach
-            </div>
-        </div>
     </div>
 </section>
