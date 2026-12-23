@@ -515,16 +515,18 @@
 /* ── projects ──────────────────────────────────────────────────────────── */
 
 .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 2px;
     border: 2px solid var(--color-text);
     background: var(--color-text);
 }
 
+/* Cards grow to fill their row, so a short last row leaves no dark gap. */
 .project {
     position: relative;
     display: flex;
+    flex: 1 1 min(300px, 100%);
     flex-direction: column;
     gap: 16px;
     padding: clamp(24px, 3vw, 36px);
