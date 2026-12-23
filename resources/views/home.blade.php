@@ -11,11 +11,7 @@
                 @include('partials.stats')
             @endif
 
-            @include('partials.about')
-            @include('partials.experience')
-            @include('partials.projects')
-            @include('partials.open-source')
-            @include('partials.talks')
+            @include('partials.tabs')
             @include('partials.contact')
         </main>
 

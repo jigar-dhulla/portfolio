@@ -399,6 +399,90 @@
     margin-bottom: 0;
 }
 
+/* ── tabs ──────────────────────────────────────────────────────────────── */
+
+/* The tabs need JavaScript, so they show, and hide the other sections, only
+   where it runs. Without it, and in print, the sections follow one another. */
+.tabs {
+    display: none;
+}
+
+@media screen and (scripting: enabled) {
+    .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: clamp(20px, 3vw, 36px);
+        overflow-x: auto;
+        border-bottom: 2px solid var(--color-text);
+        background: var(--color-bg);
+        scrollbar-width: none;
+    }
+
+    .tab-panel:not([data-tab-active]) {
+        display: none;
+    }
+
+    /* Keep a linked section clear of the strip stuck above it. */
+    .tab-panel > .section {
+        scroll-margin-top: 54px;
+    }
+
+    /* With one section open at a time, the numbers would jump from 01 to 06. */
+    .section__number {
+        display: none;
+    }
+
+    .section__title {
+        margin-top: 0;
+    }
+}
+
+/* The stat row closes with a rule of its own; without it the tabs need one. */
+.hero + .section-tabs .tabs {
+    border-top: 2px solid var(--color-text);
+}
+
+.tab {
+    flex: none;
+    min-height: 52px;
+    padding: 4px 0 0;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    background: none;
+    color: var(--color-neutral-700);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tab:hover {
+    color: var(--color-accent);
+}
+
+.tab[aria-selected='true'] {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+/* The strip scrolls sideways, which would clip an outline drawn outside. */
+.tab:focus-visible {
+    outline-offset: -2px;
+}
+
+/* All five fit across a 375px phone at this size; narrower ones scroll. */
+@media (max-width: 719px) {
+    .tabs {
+        gap: 12px;
+    }
+
+    .tab {
+        font-size: 13px;
+    }
+}
+
 /* ── about ─────────────────────────────────────────────────────────────── */
 
 .about__body {
