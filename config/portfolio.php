@@ -19,7 +19,7 @@ return [
     | Stat row
     |--------------------------------------------------------------------------
     |
-    | The ruled row of numbers sitting between the hero and the about section.
+    | The ruled row of numbers sitting under the hero on the home page.
     |
     */
 

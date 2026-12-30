@@ -3,7 +3,7 @@
  * collapse behind a Menu button, and this opens and closes them.
  *
  * With JavaScript off the panel is left open instead (see the <noscript> block
- * in the layout), so the sections are always reachable.
+ * in the layout), so the pages are always reachable.
  */
 
 const header = document.querySelector('[data-nav]');
@@ -21,7 +21,7 @@ if (header && toggle) {
         setOpen(!header.hasAttribute('data-nav-open'));
     });
 
-    /** Every link points at a section of this same page, so the panel has to get out of the way itself. */
+    /** Close the panel on the way out, so the Back button does not return to a page with it open. */
     header.querySelectorAll('[data-nav-panel] a').forEach((link) => {
         link.addEventListener('click', () => setOpen(false));
     });

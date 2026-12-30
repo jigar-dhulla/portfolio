@@ -15,8 +15,7 @@ class ContactController extends Controller
     {
         ContactMessage::create($request->safe()->only(['name', 'email', 'message']));
 
-        return to_route('home')
-            ->withFragment('contact')
+        return to_route('contact')
             ->with('contact.sent', true);
     }
 }

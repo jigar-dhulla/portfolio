@@ -1,4 +1,4 @@
-<section id="top" class="hero">
+<section class="hero">
     <div>
         @if ($availability = config('portfolio.availability'))
             <div class="hero__badge">{{ $availability }}</div>
@@ -12,8 +12,8 @@
         </p>
 
         <div class="hero__actions">
-            <a class="btn btn-primary" href="#contact">Get in touch</a>
-            <a class="btn btn-secondary" href="#projects">See my projects</a>
+            <a class="btn btn-primary" href="{{ route('contact') }}">Get in touch</a>
+            <a class="btn btn-secondary" href="{{ route('projects') }}">See my projects</a>
         </div>
     </div>
 

@@ -38,7 +38,7 @@ class ContactFormTest extends TestCase
     {
         $response = $this->post(route('contact.store'), $this->validPayload());
 
-        $response->assertRedirect(route('home').'#contact');
+        $response->assertRedirect(route('contact'));
         $response->assertSessionHas('contact.sent', true);
 
         $this->assertDatabaseHas('contact_messages', [
@@ -64,7 +64,7 @@ class ContactFormTest extends TestCase
 
     public function test_validation_errors_send_the_visitor_back_to_the_form(): void
     {
-        $this->post(route('contact.store'), [])->assertRedirect('/#contact');
+        $this->post(route('contact.store'), [])->assertRedirect(route('contact'));
     }
 
     /** @return array<string, array{string}> */

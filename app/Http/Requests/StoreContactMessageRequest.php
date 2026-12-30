@@ -23,14 +23,12 @@ class StoreContactMessageRequest extends FormRequest
     private const CONTROL_CHARACTERS = '/[\x00-\x08\x0B\x0C\x0E-\x1F]/';
 
     /**
-     * Where to send the user back to when validation fails.
-     *
-     * The form lives in the contact section of the single page, so the
-     * fragment puts the errors back in view.
+     * The page to send the user back to when validation fails: the one with
+     * the form on it.
      *
      * @var string
      */
-    protected $redirect = '/#contact';
+    protected $redirectRoute = 'contact';
 
     /**
      * Determine if the user is authorized to make this request.

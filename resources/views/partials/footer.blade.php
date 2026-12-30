@@ -1,6 +1,6 @@
 <footer class="site-footer">
     <div class="site-footer__group">
-        <a href="#top" class="site-footer__mark" aria-label="Jigar Dhulla home">
+        <a href="{{ route('home') }}" class="site-footer__mark" aria-label="Jigar Dhulla home">
             <x-logo />
         </a>
         <span class="site-footer__copy">&copy; {{ date('Y') }} Jigar Dhulla</span>
