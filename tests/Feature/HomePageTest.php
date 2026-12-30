@@ -6,32 +6,16 @@ use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
-    public function test_the_portfolio_renders_every_section(): void
+    public function test_the_home_page_introduces_jigar_and_links_to_every_page(): void
     {
         $response = $this->get(route('home'));
 
         $response->assertOk();
         $response->assertSee('Backend engineer who loves to build');
-        $response->assertSee('id="about"', false);
-        $response->assertSee('id="experience"', false);
-        $response->assertSee('id="projects"', false);
-        $response->assertSee('id="open-source"', false);
-        $response->assertSee('id="talks"', false);
-        $response->assertSee('id="contact"', false);
-    }
 
-    public function test_every_tab_is_wired_to_the_section_it_opens(): void
-    {
-        $response = $this->get(route('home'));
-
-        foreach (['about', 'experience', 'projects', 'open-source', 'talks'] as $section) {
-            $response->assertSee('id="tab-'.$section.'"', false);
-            $response->assertSee('aria-controls="panel-'.$section.'"', false);
-            $response->assertSee('id="panel-'.$section.'"', false);
+        foreach (['about', 'experience', 'projects', 'open-source', 'talks', 'contact'] as $page) {
+            $response->assertSee('href="'.route($page).'"', false);
         }
-
-        $this->assertSame(1, substr_count($response->getContent(), 'aria-selected="true"'));
-        $this->assertSame(1, substr_count($response->getContent(), 'data-tab-active'));
     }
 
     public function test_the_menu_button_is_wired_to_the_navigation_it_opens(): void

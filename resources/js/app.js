@@ -1,3 +1,3 @@
 import './nav.js';
-import './tabs.js';
+import './old-links.js';
 import './pizza.js';
